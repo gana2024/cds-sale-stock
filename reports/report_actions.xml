@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_saleorder_training" model="ir.actions.report">
+        <field name="name">Training Report</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cds_sale_stock.report_sale_order_training</field>
+        <field name="report_file">cds_sale_stock.report_sale_order_training</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

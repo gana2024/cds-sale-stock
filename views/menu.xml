@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_sales_training_tags"
+          name="Training Tags"
+          parent="sale.menu_sales_config"
+          action="action_training_tags"
+    />
+
+</odoo>

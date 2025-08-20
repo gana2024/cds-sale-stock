@@ -1,0 +1,88 @@
+<odoo>
+    <template id="report_sale_order_training">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+
+                    <div class="text-center mb-4" style="border-bottom: 2px solid #333; padding-bottom:10px;">
+                        <h2 style="color:#2c3e50; margin:0;">Sales Order Training Report</h2>
+                        <small style="color:#7f8c8d;">Order Reference: <t t-esc="o.name"/></small>
+                    </div>
+
+                    <div style="margin-bottom:20px;">
+                        <h4 style="color:#34495e;">Customer Information</h4>
+                        <p><strong>Name:</strong> <t t-esc="o.partner_id.name"/></p>
+                        <p><strong>Email:</strong> <t t-esc="o.partner_id.email or 'N/A'"/></p>
+                        <p><strong>Phone:</strong> <t t-esc="o.partner_id.phone or 'N/A'"/></p>
+                    </div>
+                    <div>
+                        <h4 style="color:#34495e;">Training Tags</h4>
+                        <t t-if="o.training_tag_ids">
+                            <t t-foreach="o.training_tag_ids" t-as="tag">
+                                <span style="margin:3px; display:inline-block;">
+                                    <t t-esc="tag.name"/>
+                                </span>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p style="color:#7f8c8d;">No training tags assigned.</p>
+                        </t>
+                    </div>
+
+                    <div style="margin-bottom:20px;">
+                        <h4 style="color:#34495e;">Order Lines</h4>
+                        <table class="table table-sm table-bordered" style="width:100%; border-collapse: collapse; font-size:13px;">
+                            <thead style="background:#2c3e50; color:white;">
+                                <tr>
+                                    <th style="padding:6px; border:1px solid #ddd;">Product</th>
+                                    <th style="padding:6px; border:1px solid #ddd;">Description</th>
+                                    <th style="padding:6px; border:1px solid #ddd; text-align:center;">Qty</th>
+                                    <th style="padding:6px; border:1px solid #ddd; text-align:right;">Unit Price</th>
+                                    <th style="padding:6px; border:1px solid #ddd; text-align:right;">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.order_line" t-as="line">
+                                    <tr>
+                                        <td style="padding:6px; border:1px solid #ddd;"><t t-esc="line.product_id.display_name"/></td>
+                                        <td style="padding:6px; border:1px solid #ddd;"><t t-esc="line.name"/></td>
+                                        <td style="padding:6px; border:1px solid #ddd; text-align:center;"><t t-esc="line.product_uom_qty"/></td>
+                                        <td style="padding:6px; border:1px solid #ddd; text-align:right;"><t t-esc="line.price_unit"/></td>
+                                        <td style="padding:6px; border:1px solid #ddd; text-align:right;"><t t-esc="line.price_subtotal"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top:15px; text-align:right;">
+                        <p><strong>Untaxed Amount:</strong> <t t-esc="o.amount_untaxed"/></p>
+                        <p><strong>Taxes:</strong> <t t-esc="o.amount_tax"/></p>
+                        <h3 style="color:#27ae60;">Total: <t t-esc="o.amount_total"/></h3>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <h4 style="color:#34495e;">Stock Status</h4>
+                        <t t-if="o.stock_ready">
+                            <p style="color:green; font-weight:bold;">Stock Ready </p>
+                        </t>
+                        <t t-else="">
+                            <p style="color:red; font-weight:bold;">Stock Not Ready </p>
+                        </t>
+                    </div>
+
+                    <t t-if="o.customer_note">
+                        <div style="margin-top:20px;">
+                            <h4 style="color:#34495e;">Customer Note</h4>
+                            <p style="font-style:italic; color:#7f8c8d;"><t t-esc="o.customer_note"/></p>
+                        </div>
+                    </t>
+
+                    <div class="text-center" style="border-top:1px solid #ccc; margin-top:30px; padding-top:10px;">
+                        <p style="font-size:12px; color:#95a5a6;">Generated by Odoo Training Module - <t t-esc="o.company_id.name"/></p>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_sale_excel_wizard_form" model="ir.ui.view">
+        <field name="name">sale.excel.wizard.form</field>
+        <field name="model">sale.excel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Sales Order">
+                <group>
+                    <field name="order_id" readonly="1"/>
+                </group>
+                <footer>
+                    <button string="Export" type="object" name="action_export_excel" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_excel_export_wizard" model="ir.actions.act_window">
+        <field name="name">Export to Excel</field>
+        <field name="res_model">sale.excel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'active_id': active_id}</field>
+    </record>
+
+    <record id="view_order_form_inherit_excel" model="ir.ui.view">
+        <field name="name">sale.order.form.excel.export</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="%(action_sale_excel_export_wizard)d"
+                        string="Export Excel"
+                        type="action"
+                        class="btn-secondary"/>
+            </header>
+        </field>
+    </record>
+</odoo>

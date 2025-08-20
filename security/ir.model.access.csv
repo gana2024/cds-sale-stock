@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_trainee,Sale Order Trainee,sale.model_sale_order,cds_sale_stock.group_sales_trainee,1,0,0,0
+access_sale_order_supervisor,Sale Order Supervisor,sale.model_sale_order,cds_sale_stock.group_sales_supervisor,1,1,1,1
+
+access_sale_training_tag_trainee,Sale Training Tag Trainee,model_sale_training_tag,cds_sale_stock.group_sales_trainee,1,0,0,0
+access_sale_training_tag_supervisor,Sale Training Tag Supervisor,model_sale_training_tag,cds_sale_stock.group_sales_supervisor,1,1,1,1
+
+access_sale_excel_wizard_trainee,Sale Sale Excel Trainee,model_sale_excel_wizard,cds_sale_stock.group_sales_trainee,1,0,0,0
+access_sale_excel_wizard_supervisor,Sale Sale Excel Supervisor,model_sale_excel_wizard,cds_sale_stock.group_sales_supervisor,1,1,1,1
+
+

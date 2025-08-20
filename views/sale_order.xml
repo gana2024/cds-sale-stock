@@ -1,0 +1,61 @@
+<odoo>
+    <record id="view_order_form_inherit_training_tags" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.training.tags</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook/page[@name='other_information']" position="inside">
+                <group string="Training Info">
+                    <field name="training_tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"  />
+                    <field name="customer_note"/>
+                    <field name="stock_ready" readonly="1"/>
+                </group>
+            </xpath>
+
+
+        </field>
+    </record>
+
+
+
+
+
+
+
+    <record id="view_order_tree_inherit_training_tags" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.training.tags</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+
+
+            <xpath expr="//tree/field[@name='partner_id']" position="after">
+                <field name="training_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="stock_ready" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+
+<record id="view_order_form_inherit_training_report" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.training.report</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//header" position="inside">
+            <button string="Print Training Report"
+                    name="action_print_training_report"
+                    type="object"
+                    class="btn-primary"
+                    icon="fa-print"/>
+        </xpath>
+    </field>
+</record>
+
+
+
+
+
+
+</odoo>
